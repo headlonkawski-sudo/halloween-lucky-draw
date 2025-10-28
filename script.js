@@ -124,7 +124,7 @@ document.addEventListener('DOMContentLoaded', () => {
         // After the transition finishes, display the result
         setTimeout(() => {
             currentRotation = finalRotation; // Sync currentRotation after transition
-            alert(`恭喜！你抽中了: ${outcomes[winningSectorIndex]}`);
+            alert(`Congratulations! You won!: ${outcomes[winningSectorIndex]}`);
             startButton.disabled = true;
         }, 4000); // The timeout duration should match the CSS transition duration
     }
