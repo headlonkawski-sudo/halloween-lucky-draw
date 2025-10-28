@@ -1,0 +1,191 @@
+body {
+    margin: 0;
+    font-family: 'Comic Sans MS', cursive, sans-serif; /* A cute, playful font */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    /* Use the provided image as background. Make sure 'halloween-bg.png' is in the same directory. */
+    background-image: url('halloween-bg.png');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    color: #333;
+    overflow: hidden; /* Prevent scrollbars */
+}
+
+.container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-around;
+    padding: 20px;
+    background-color: rgba(255, 255, 255, 0.2); /* Slightly transparent overlay to enhance readability */
+    border-radius: 20px;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.3);
+    backdrop-filter: blur(5px); /* Optional: adds a blur effect to the background behind the container */
+}
+
+.title {
+    font-size: 3.5em;
+    color: #4b0082; /* Dark purple, a classic Halloween color */
+    text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.3);
+    margin-bottom: 30px;
+    letter-spacing: 2px;
+}
+
+.wheel-container {
+    position: relative;
+    /* width: 450px; */ /* <-- 删除或注释掉这两行 */
+    /* height: 450px; */ /* <-- 删除或注释掉这两行 */
+
+    width: min(90vw, 450px); /* 新增: 响应式宽度 */
+    aspect-ratio: 1 / 1;     /* 新增: 保持宽高比 */
+
+    border-radius: 50%;
+    /* ... 其他样式 ... */
+}
+
+.wheel {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    transition: transform 0s ease-out; /* Initial state: no transition for immediate spin start */
+    left: 0;
+    top: 0;
+    /* Define sector colors using conic-gradient */
+    background: conic-gradient(
+        #ff8c00 0deg 60deg,    /* Dark orange */
+        #8a2be2 60deg 120deg,  /* Blue violet / purple */
+        #32cd32 120deg 180deg, /* Lime green */
+        #ff8c00 180deg 240deg, /* Dark orange */
+        #8a2be2 240deg 300deg, /* Blue violet / purple */
+        #32cd32 300deg 360deg  /* Lime green */
+    );
+    border: 5px solid #8b0000; /* Dark red border for the wheel */
+}
+
+/* --- 文字定位和旋转的修改 --- */
+.sector-text-container {
+    position: absolute;
+    width: 100%; /* 占据轮盘的整个宽度 */
+    height: 50%; /* 占据轮盘的上半部分 */
+    top: 0;
+    left: 0;
+    transform-origin: 50% 100%; /* 旋转中心点在轮盘的底部中心（也就是轮盘的圆心） */
+    pointer-events: none; /* 让鼠标事件穿透到轮盘上，避免文字遮挡 */
+    /* border: 1px dashed rgba(255, 255, 0, 0.5); /* 调试用，可以打开查看容器位置 */ */
+}
+
+.sector-text-container span {
+    position: absolute;
+    top: 25%; /* 调整这个值来控制文字离轮盘中心的距离 */
+    left: 50%;
+    transform: translateX(-50%); /* 水平居中文字 */
+    font-size: 2.5em; /* 大字体 */
+    font-weight: bold;
+    color: black;
+    text-shadow: 1px 1px 2px rgba(255, 255, 255, 0.5);
+    white-space: nowrap; /* 保持文字在一行 */
+    /* border: 1px dashed rgba(0, 255, 255, 0.5); /* 调试用，可以打开查看文字位置 */ */
+}
+
+/* 为每个文字容器设置旋转角度，使其位于扇区中央 */
+/* 每个扇区60度。第一个扇区 (0-60度) 的中心是 30度。
+   第二个扇区 (60-120度) 的中心是 90度，以此类推。 */
+.sector-text-container:nth-child(1) { transform: rotate(30deg); }
+.sector-text-container:nth-child(2) { transform: rotate(90deg); }
+.sector-text-container:nth-child(3) { transform: rotate(150deg); }
+.sector-text-container:nth-child(4) { transform: rotate(210deg); }
+.sector-text-container:nth-child(5) { transform: rotate(270deg); }
+.sector-text-container:nth-child(6) { transform: rotate(330deg); }
+/* --- 文字定位和旋转的修改结束 --- */
+
+
+/* --- 指针的修改 --- */
+.pointer {
+    position: absolute;
+    width: 0;
+    height: 0;
+    border-left: 15px solid transparent;
+    border-right: 15px solid transparent;
+    border-top: 30px solid red; /* 创建一个向下指向的三角形 */
+    top: -30px; /* 将指针的尖端放在 wheel-container 的顶部边缘 */
+    left: 50%;
+    transform: translateX(-50%); /* 水平居中 */
+    z-index: 100; /* 确保指针始终在最上层 */
+}
+/* --- 指针的修改结束 --- */
+
+.buttons {
+    margin-top: 30px;
+    display: flex;
+    gap: 20px;
+}
+
+.buttons button {
+    padding: 15px 30px;
+    font-size: 1.5em;
+    cursor: pointer;
+    border: none;
+    border-radius: 10px;
+    background-color: #ff4500; /* Bright orange-red for buttons */
+    color: white;
+    font-weight: bold;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    transition: background-color 0.3s ease, transform 0.1s ease;
+}
+
+.buttons button:hover:not(:disabled) {
+    background-color: #cc3700; /* Darker orange on hover */
+    transform: translateY(-2px);
+}
+
+.buttons button:active:not(:disabled) {
+    transform: translateY(1px);
+}
+
+.buttons button:disabled {
+    background-color: #cccccc;
+    cursor: not-allowed;
+    box-shadow: none;
+}
+
+/* --- 响应式设计调整 --- */
+
+/* 当屏幕宽度小于等于 768px (平板和大部分手机) 时应用 */
+@media (max-width: 768px) {
+    .title {
+        font-size: 2.5em; /* 缩小标题字体 */
+        margin-bottom: 20px; /* 调整标题下边距 */
+    }
+
+    .sector-text-container span {
+        font-size: 1.5em; /* 缩小扇区文字字体 */
+        top: 30%; /* 调整扇区文字位置，使其看起来更居中 */
+    }
+
+    .buttons button {
+        padding: 10px 20px; /* 缩小按钮的内边距 */
+        font-size: 1.2em; /* 缩小按钮字体 */
+    }
+}
+
+/* 当屏幕宽度小于等于 480px (大部分手机) 时应用 */
+@media (max-width: 480px) {
+    .title {
+        font-size: 2em; /* 进一步缩小标题字体 */
+        margin-bottom: 15px; /* 进一步调整标题下边距 */
+    }
+    .sector-text-container span {
+        font-size: 1em; /* 进一步缩小扇区文字字体 */
+        top: 35%; /* 进一步调整扇区文字位置 */
+    }
+    .buttons button {
+        padding: 8px 15px; /* 进一步缩小按钮内边距 */
+        font-size: 1em; /* 进一步缩小按钮字体 */
+    }
+}
